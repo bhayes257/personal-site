@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benjamin Hayes</title>
+  <meta name="description" content="Personal website of Benjamin Hayes: resume, local explorations, ideas, and experiments.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="monogram" href="#top" aria-label="Home">BPH</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#resume">Resume</a>
+      <a href="#exploring">Exploring</a>
+      <a href="#ideas">Ideas</a>
+      <a href="#experiments">Experiments</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1>Benjamin Hayes</h1>
+      <p class="lede">
+        <!-- TODO: replace with your own one-line intro -->
+        Building things, exploring North Texas, and thinking out loud.
+      </p>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <!-- TODO: a short paragraph about you -->
+      <p>A few sentences about who I am, what I do, and what I'm curious about.</p>
+    </section>
+
+    <section id="resume">
+      <h2>Resume</h2>
+      <!-- TODO: replace placeholders with real roles, or link a PDF -->
+      <ul class="entries">
+        <li>
+          <div class="entry-head"><strong>Role title</strong> <span class="muted">Company · Years</span></div>
+          <p>One or two lines on what you did and the impact.</p>
+        </li>
+        <li>
+          <div class="entry-head"><strong>Role title</strong> <span class="muted">Company · Years</span></div>
+          <p>One or two lines on what you did and the impact.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="exploring">
+      <h2>Exploring</h2>
+      <!-- TODO: places, trails, restaurants, photos -->
+      <p>Notes and photos from parks, lakes, trails, and food spots around home.</p>
+    </section>
+
+    <section id="ideas">
+      <h2>Ideas</h2>
+      <!-- TODO: link to essays or notes as you write them -->
+      <p>Short essays on philosophy and whatever I'm chewing on lately.</p>
+    </section>
+
+    <section id="experiments">
+      <h2>Experiments</h2>
+      <ul class="cards">
+        <li class="card">
+          <h3>This website</h3>
+          <p>Hand-written HTML and CSS, built with Claude Code.</p>
+          <a href="https://github.com/bhayes257/personal-site">Source on GitHub</a>
+        </li>
+        <li class="card">
+          <h3>Coming soon</h3>
+          <p>Vibe-coded projects will show up here.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year">2026</span> Benjamin Hayes</p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
