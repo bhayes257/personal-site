@@ -95,3 +95,16 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 .photos img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
 .photos figcaption { margin-top: 0.4rem; color: var(--muted); font-size: 0.92rem; }
 #summary p { margin: 0; } #summary p + p { margin-top: 0.9rem; }
+
+/* Books: cover thumbnail with title, author, and a short note. */
+#books > .muted { margin: -0.5rem 0 1.25rem; }
+.books-label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 1.5rem 0 0.75rem; }
+.books { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: 1.25rem; }
+.book { display: flex; flex-direction: column; gap: 0.6rem; }
+.book img { display: block; height: 10rem; width: auto; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.18); }
+.book-title { display: block; font-weight: 600; color: var(--text); text-decoration: none; }
+.book-title:hover { color: var(--accent); }
+.book .muted { display: block; }
+.book p { margin: 0.35rem 0 0; font-size: 0.95rem; }
+.book-wide { flex-direction: row; grid-column: 1 / -1; align-items: flex-start; gap: 1rem; }
+.book-wide img { height: 8rem; }
