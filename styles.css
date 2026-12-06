@@ -114,23 +114,64 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 .avatar { width: 7.5rem; height: 7.5rem; border-radius: 50%; object-fit: cover; border: 3px solid var(--card); box-shadow: 0 0 0 1px var(--line); flex-shrink: 0; }
 @media (max-width: 30rem) { .hero { flex-direction: column; align-items: flex-start; } }
 
-/* Personal photo grid: equal-size tiles, photos cropped to fill. */
-.photos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-.photos figure { margin: 0; }
-.photos img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
-.photos figcaption { margin-top: 0.4rem; color: var(--muted); font-size: 0.92rem; }
+/* Personal photos: square tiles; the caption opens in the shared pop-up on hover or tap. */
+.photos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+@media (max-width: 40rem) { .photos { grid-template-columns: repeat(2, 1fr); } }
+.photo { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 10px; }
+.photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); transition: transform 0.15s, box-shadow 0.15s; }
+
+/* Shared hover/tap target styles (photos and book covers). */
+.pop-trigger:hover img, .pop-trigger:focus-visible img, .pop-trigger.open img { transform: translateY(-3px); box-shadow: 0 0 0 2px var(--accent), 0 6px 16px rgba(0,0,0,0.25); }
+.pop-trigger:focus-visible { outline: none; }
+
+/* The one floating pop-up, placed by script so it never gets cut off. */
+.pop {
+  position: fixed; z-index: 50; top: 0; left: 0;
+  width: min(22rem, calc(100vw - 1.5rem)); max-height: min(70vh, 34rem); overflow: auto;
+  padding: 0.8rem 0.95rem; border-radius: 10px;
+  background: var(--text); color: var(--bg);
+  font-size: 0.88rem; line-height: 1.5; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  opacity: 0; visibility: hidden; transition: opacity 0.12s, visibility 0.12s;
+}
+.pop.show { opacity: 1; visibility: visible; }
+.pop p { margin: 0.5rem 0 0; }
+.pop-title { display: block; font-size: 0.95rem; }
+.pop-meta, .pop-group { display: block; opacity: 0.72; font-size: 0.82rem; }
+.pop-link { display: inline-block; margin-top: 0.55rem; color: inherit; font-weight: 600; }
+.pop:not(.pinned) .pop-link { display: none; }
 #summary p { margin: 0; } #summary p + p { margin-top: 0.9rem; }
 
-/* Books: cover thumbnail with title, author, and a short note. */
-#books > .muted { margin: -0.5rem 0 1.25rem; }
-.books-label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 1.5rem 0 0.75rem; }
-.books { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: 1.25rem; }
-.book { display: flex; flex-direction: column; gap: 0.6rem; }
-.book img { display: block; width: 10rem; height: 10rem; object-fit: cover; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.18); }
-.book-title { display: block; font-weight: 600; color: var(--text); text-decoration: none; }
-.book-title:hover { color: var(--accent); }
-.book .muted { display: block; }
-.book p { margin: 0.35rem 0 0; font-size: 0.95rem; }
+/* Listening log: a sideways-scrolling timeline, one column per month. */
+#books > .muted { margin: -0.5rem 0 1rem; }
+.listen-wrap { position: relative; }
+.listen-timeline { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding: 0 0 0.75rem; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.listen-timeline:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+.tl { list-style: none; margin: 0; padding: 0 0.25rem; display: flex; align-items: flex-start; width: max-content; }
+.tl-month { position: relative; padding: 3.1rem 0.9rem 0 0; scroll-snap-align: start; min-width: 4.5rem; }
+.tl-month.empty { min-width: 2.6rem; }
+.tl-month::before { content: ""; position: absolute; left: 0; right: 0; top: 2.45rem; border-top: 2px solid var(--line); }
+.tl-month:not(.empty)::after { content: ""; position: absolute; left: 0; top: calc(2.45rem - 4px); width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.tl-label { position: absolute; top: 0; left: 0; white-space: nowrap; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.tl-month.empty .tl-label { opacity: 0.55; }
+.tl-label::before { content: "\00a0"; display: block; }
+.tl-label:has(.tl-year)::before { content: none; }
+.tl-year { display: block; font-weight: 700; color: var(--text); }
+.year-start:not(:first-child) { border-left: 2px dashed var(--line); padding-left: 0.7rem; }
+.year-start:not(:first-child) .tl-label, .year-start:not(:first-child)::after { left: 0.7rem; }
+.tl-now::after { background: var(--text); }
+.tl-books { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, auto); gap: 0.55rem; }
+.cover { display: block; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 4px; }
+.cover img { display: block; width: 5.25rem; height: 5.25rem; object-fit: cover; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.18); transition: transform 0.15s, box-shadow 0.15s; }
+@media (max-width: 40rem) { .cover img { width: 4.5rem; height: 4.5rem; } }
+.tl-nav {
+  position: absolute; top: 45%; z-index: 2; width: 2.1rem; height: 2.1rem; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--card); color: var(--text);
+  font-size: 1.3rem; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.tl-prev { left: -0.9rem; } .tl-next { right: -0.9rem; }
+.tl-nav:hover { color: var(--accent); border-color: var(--accent); }
+.tl-nav[disabled] { opacity: 0; pointer-events: none; }
+@media (hover: none) { .tl-nav { display: none; } }
 
 /* On phones, open details below the whole row of bubbles at full row width,
    so a bubble near the right edge never pushes its pop-up off screen. */
@@ -142,20 +183,6 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 /* Safety net: hidden pop-ups must never make the page scroll sideways. */
 html, body { overflow-x: clip; }
 
-/* Listening log: month under each book, and groups (series, collections). */
-.book-month { display: block; font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 0.15rem; }
-.series > p .book-month { display: inline; margin-left: 0.35rem; }
-.series { margin: 1.75rem 0 0; }
-.books + .series { margin-top: 2rem; }
-.series .books { margin-top: 0.9rem; }
-
-/* Series covers in rows (wraps to fit any number of books). */
-.series p { margin: 0 0 0.35rem; }
-.series .book-title { display: inline; }
-.series-covers { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: 0.5rem; max-width: 52rem; }
-.series-covers img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.18); transition: transform 0.15s; }
-.series-covers a:hover img, .series-covers a:focus-visible img { transform: translateY(-3px); }
-@media (max-width: 30rem) { .series-covers { grid-template-columns: repeat(4, 1fr); } }
 
 /* Section labels in the page itself: "Work" and "Personal". */
 .group-label {
