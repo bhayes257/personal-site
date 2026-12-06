@@ -126,13 +126,11 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 .books-label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 1.5rem 0 0.75rem; }
 .books { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: 1.25rem; }
 .book { display: flex; flex-direction: column; gap: 0.6rem; }
-.book img { display: block; height: 10rem; width: auto; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.18); }
+.book img { display: block; width: 10rem; height: 10rem; object-fit: cover; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.18); }
 .book-title { display: block; font-weight: 600; color: var(--text); text-decoration: none; }
 .book-title:hover { color: var(--accent); }
 .book .muted { display: block; }
 .book p { margin: 0.35rem 0 0; font-size: 0.95rem; }
-.book-wide { flex-direction: row; grid-column: 1 / -1; align-items: flex-start; gap: 1rem; }
-.book-wide img { height: 8rem; }
 
 /* On phones, open details below the whole row of bubbles at full row width,
    so a bubble near the right edge never pushes its pop-up off screen. */
@@ -143,3 +141,11 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 }
 /* Safety net: hidden pop-ups must never make the page scroll sideways. */
 html, body { overflow-x: clip; }
+
+/* Harry Potter series: all seven covers in one row (wraps on phones). */
+.series p { margin: 0 0 0.35rem; }
+.series .book-title { display: inline; }
+.series-covers { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem; }
+.series-covers img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.18); transition: transform 0.15s; }
+.series-covers a:hover img, .series-covers a:focus-visible img { transform: translateY(-3px); }
+@media (max-width: 30rem) { .series-covers { grid-template-columns: repeat(4, 1fr); } }
