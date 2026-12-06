@@ -127,13 +127,14 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 /* The one floating pop-up, placed by script so it never gets cut off. */
 .pop {
   position: fixed; z-index: 50; top: 0; left: 0;
-  width: min(22rem, calc(100vw - 1.5rem)); max-height: min(70vh, 34rem); overflow: auto;
+  width: min(27rem, calc(100vw - 1.5rem)); overflow: auto;
   padding: 0.8rem 0.95rem; border-radius: 10px;
   background: var(--text); color: var(--bg);
   font-size: 0.88rem; line-height: 1.5; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
   opacity: 0; visibility: hidden; transition: opacity 0.12s, visibility 0.12s;
 }
 .pop.show { opacity: 1; visibility: visible; }
+.pop:not(.pinned) { pointer-events: none; }  /* hover-only pop-ups never catch the mouse */
 .pop p { margin: 0.5rem 0 0; }
 .pop-title { display: block; font-size: 0.95rem; }
 .pop-meta, .pop-group { display: block; opacity: 0.72; font-size: 0.82rem; }
@@ -150,9 +151,12 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 .cover { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; }
 .cover img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.18); transition: transform 0.15s, box-shadow 0.15s; }
 .collage { display: grid; gap: 2px; aspect-ratio: 1; overflow: hidden; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.18); transition: transform 0.15s, box-shadow 0.15s; }
-.collage.c2 { grid-template-columns: repeat(2, 1fr); }
-.collage.c3 { grid-template-columns: repeat(3, 1fr); }
-.collage img { border-radius: 0; box-shadow: none; transition: none; }
+.collage.c2 { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); }
+.collage.c3 { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
+.collage.n3 { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); }
+.collage.n3 img:first-child { grid-row: span 2; }
+.collage.n2 { grid-template-columns: repeat(2, 1fr); grid-template-rows: 1fr; }
+.collage img { width: 100%; height: 100%; min-height: 0; aspect-ratio: auto; border-radius: 0; box-shadow: none; transition: none; }
 .pop-trigger.collage:hover img, .pop-trigger.collage:focus-visible img, .pop-trigger.collage.open img { transform: none; box-shadow: none; }
 .collage:hover, .collage:focus-visible, .collage.open { transform: translateY(-3px); box-shadow: 0 0 0 2px var(--accent), 0 6px 16px rgba(0,0,0,0.25); }
 .count { position: absolute; right: 0.35rem; bottom: 0.35rem; padding: 0.1rem 0.45rem; border-radius: 999px; background: rgba(0,0,0,0.72); color: #fff; font-size: 0.72rem; font-weight: 600; }
