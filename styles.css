@@ -33,32 +33,6 @@ body {
 
 a { color: var(--accent); }
 
-.site-header {
-  position: sticky;
-  top: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  align-items: center;
-  justify-content: space-between;
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 1rem 1.25rem;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
-}
-
-.monogram {
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-  color: var(--text);
-}
-
-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
-nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
-nav a:hover { color: var(--accent); }
-
 main {
   max-width: var(--max);
   margin: 0 auto;
@@ -66,10 +40,10 @@ main {
 }
 
 section {
-  padding: 2.5rem 0;
+  padding: 2rem 0;
   border-bottom: 1px solid var(--line);
-  scroll-margin-top: 4rem;
 }
+section:last-child { border-bottom: 0; }
 
 .hero { padding: 4rem 0 3rem; }
 .hero h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1.1; margin: 0 0 0.75rem; }
@@ -84,22 +58,15 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 .entries li + li { margin-top: 1.25rem; }
 .entry-head { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: baseline; }
 .entries p { margin: 0.25rem 0 0; }
+.role { font-weight: 500; }
 
-.cards {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  gap: 1rem;
-}
-.card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 1.1rem 1.2rem;
-}
-.card p { margin: 0 0 0.5rem; color: var(--muted); }
+.skills { margin: 0; display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.75rem 1rem; align-items: baseline; }
+.skills dt { color: var(--muted); font-size: 0.95rem; }
+.skills dd { margin: 0; }
+@media (max-width: 30rem) { .skills { grid-template-columns: 1fr; gap: 0.25rem; } .skills dd { margin-bottom: 0.75rem; } }
+
+.tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tags li { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 0.15rem 0.7rem; font-size: 0.92rem; }
 
 .site-footer {
   max-width: var(--max);
