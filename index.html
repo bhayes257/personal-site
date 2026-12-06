@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Benjamin Hayes · Senior Product Manager, Data Analytics</title>
-  <meta name="description" content="Resume of Benjamin Hayes, Senior Product Manager over Data Analytics at Homecare Homebase.">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <meta name="description" content="Resume of Benjamin Hayes, Senior Product Manager over Data Analytics at Homecare Homebase (HCHB).">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <main>
@@ -28,11 +28,11 @@
         internal and external stakeholders.
       </p>
       <p>
-        I've been a product manager for Homecare Homebase's analytics products since 2014,
+        I've been a product manager at Homecare Homebase (HCHB) since 2014,
         starting with Knowledge Link, which became HCHB Analytics in 2017. HCHB Analytics
-        is still my main focus, and I'm also helping build what comes next. I have deep hands-on experience in SQL and
-        Tableau, growing work in Snowflake, and use AI tools daily, including ChatGPT,
-        Claude Code, and Snowflake Cortex Code.
+        is still my main focus, and I'm also helping build what comes next. I have deep
+        hands-on experience in SQL and Tableau, growing work in Snowflake, and use AI tools
+        daily, especially Claude Code, along with ChatGPT and Snowflake Cortex Code.
       </p>
     </section>
 
@@ -41,7 +41,7 @@
       <ul class="entries">
         <li>
           <div class="entry-head">
-            <strong><a href="https://hchb.com/">Homecare Homebase</a></strong>
+            <strong><a href="https://hchb.com/">Homecare Homebase (HCHB)</a></strong>
             <span class="muted">Aug 2012 – Present</span>
           </div>
           <p>
@@ -68,35 +68,30 @@
 
     <section id="skills">
       <h2>Skills</h2>
+      <p class="muted skills-hint">Hover over or tap a skill for details.</p>
       <dl class="skills">
-        <dt>SQL</dt>
+        <dt>Data &amp; analytics</dt>
         <dd>
-          Thousands of analytical queries written: complex joins, GROUP BYs, WHERE
-          filtering, temp tables, and CTEs. Focused on querying and analysis rather than
-          database administration.
-        </dd>
-        <dt>Tableau</dt>
-        <dd>
-          Hundreds of data sources and thousands of dashboards built in Tableau Desktop and
-          Tableau Server. Familiar with Tableau Server, tabcmd, and light work with the
-          Tableau REST API.
-        </dd>
-        <dt>Snowflake</dt>
-        <dd>
-          Newer and growing: Workspaces, building semantic views, and building agents for
-          Snowflake CoWork.
+          <ul class="tags">
+            <li><button type="button" class="tag">SQL<span class="tip" role="tooltip">Thousands of analytical queries: complex joins, GROUP BYs, WHERE filtering, temp tables, and CTEs. Focused on querying and analysis rather than database administration.</span></button></li>
+            <li><button type="button" class="tag">Tableau<span class="tip" role="tooltip">Hundreds of data sources and thousands of dashboards built in Tableau Desktop and Tableau Server. Familiar with Tableau Server administration, tabcmd, and light work with the Tableau REST API.</span></button></li>
+            <li><button type="button" class="tag">Snowflake<span class="tip" role="tooltip">Newer and growing, since early 2026: Workspaces, building semantic views, and building agents for Snowflake CoWork.</span></button></li>
+          </ul>
         </dd>
         <dt>Product management</dt>
         <dd>
-          Azure DevOps for backlog management and Aha! for roadmap management. More and
-          more, I use AI to build web-based tools that support these processes.
+          <ul class="tags">
+            <li><button type="button" class="tag">Azure DevOps<span class="tip" role="tooltip">Backlog management.</span></button></li>
+            <li><button type="button" class="tag">Aha!<span class="tip" role="tooltip">Roadmap management.</span></button></li>
+            <li><button type="button" class="tag">AI-built tools<span class="tip" role="tooltip">More and more, I use AI to build web-based tools that support backlog, roadmap, and other product processes.</span></button></li>
+          </ul>
         </dd>
         <dt>AI tools</dt>
         <dd>
           <ul class="tags">
-            <li>ChatGPT</li>
-            <li>Claude Code</li>
-            <li>Snowflake Cortex Code</li>
+            <li><button type="button" class="tag">Claude Code<span class="tip" role="tooltip">Started in November 2026, and within a few weeks it was built into nearly all of my workflow. It's now the tool I use most.</span></button></li>
+            <li><button type="button" class="tag">ChatGPT<span class="tip" role="tooltip">Using it since its release in 2022, first personally and then more and more at HCHB. Through 2026 I relied on it heavily to improve my work.</span></button></li>
+            <li><button type="button" class="tag">Snowflake Cortex Code<span class="tip" role="tooltip">Used since I started on Snowflake in early 2026, across many Snowflake workflows. It's my secondary AI on the platform. More often now I connect Claude Code to Snowflake through MCP, but Cortex Code is still a powerful tool I know well.</span></button></li>
           </ul>
         </dd>
       </dl>
@@ -178,6 +173,31 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Skill bubbles: keep each pop-up on screen, and let a tap open or close it
+    // (phones have no hover, and Safari doesn't focus buttons on tap).
+    const tags = document.querySelectorAll(".tag");
+    function placeTip(tag) {
+      const tip = tag.querySelector(".tip");
+      tip.classList.remove("flip");
+      if (tip.getBoundingClientRect().right > document.documentElement.clientWidth - 8) {
+        tip.classList.add("flip");
+      }
+    }
+    tags.forEach((tag) => {
+      tag.addEventListener("mouseenter", () => placeTip(tag));
+      tag.addEventListener("focus", () => placeTip(tag));
+      tag.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const wasOpen = tag.classList.contains("open");
+        tags.forEach((t) => t.classList.remove("open"));
+        if (!wasOpen) { tag.classList.add("open"); placeTip(tag); }
+      });
+    });
+    document.addEventListener("click", () => tags.forEach((t) => t.classList.remove("open")));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") tags.forEach((t) => t.classList.remove("open"));
+    });
   </script>
 </body>
 </html>

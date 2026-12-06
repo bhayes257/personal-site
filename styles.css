@@ -60,13 +60,38 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 .entries p { margin: 0.25rem 0 0; }
 .role { font-weight: 500; }
 
-.skills { margin: 0; display: grid; grid-template-columns: 7rem 1fr; gap: 1rem 1rem; align-items: baseline; }
-.skills dt { font-weight: 600; }
+.skills { margin: 0; display: grid; grid-template-columns: 10rem 1fr; gap: 0.9rem 1rem; align-items: baseline; }
+.skills dt { color: var(--muted); font-size: 0.95rem; }
 .skills dd { margin: 0; }
 @media (max-width: 30rem) { .skills { grid-template-columns: 1fr; gap: 0.25rem; } .skills dd { margin-bottom: 0.75rem; } }
 
-.tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.tags li { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 0.15rem 0.7rem; font-size: 0.92rem; }
+.tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tags li { position: relative; }
+
+/* Skill bubble: a button so it works with mouse, keyboard, and touch. */
+.tag {
+  font: inherit; font-size: 0.92rem; color: var(--text); cursor: help;
+  background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+  padding: 0.2rem 0.75rem;
+  transition: border-color 0.15s, color 0.15s;
+}
+.tag:hover, .tag:focus-visible, .tag.open { border-color: var(--accent); color: var(--accent); outline: none; }
+
+/* Details pop-up under the bubble; hidden until hover, keyboard focus, or tap. */
+.tip {
+  position: absolute; top: calc(100% + 0.5rem); left: 0; z-index: 10;
+  width: max-content; max-width: min(20rem, calc(100vw - 2.5rem));
+  padding: 0.65rem 0.8rem; border-radius: 8px;
+  background: var(--text); color: var(--bg);
+  font-size: 0.88rem; line-height: 1.5; text-align: left; font-weight: 400;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  opacity: 0; visibility: hidden; transform: translateY(-4px);
+  transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
+  pointer-events: none;
+}
+.tip.flip { left: auto; right: 0; }
+.tag:hover .tip, .tag:focus-visible .tip, .tag.open .tip { opacity: 1; visibility: visible; transform: none; }
+.skills-hint { margin: -0.5rem 0 1rem; font-size: 0.9rem; }
 
 .site-footer {
   max-width: var(--max);
@@ -108,3 +133,13 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 .book p { margin: 0.35rem 0 0; font-size: 0.95rem; }
 .book-wide { flex-direction: row; grid-column: 1 / -1; align-items: flex-start; gap: 1rem; }
 .book-wide img { height: 8rem; }
+
+/* On phones, open details below the whole row of bubbles at full row width,
+   so a bubble near the right edge never pushes its pop-up off screen. */
+@media (max-width: 40rem) {
+  .tags { position: relative; }
+  .tags li { position: static; }
+  .tip, .tip.flip { left: 0; right: auto; width: auto; max-width: none; }
+}
+/* Safety net: hidden pop-ups must never make the page scroll sideways. */
+html, body { overflow-x: clip; }
