@@ -5,17 +5,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Benjamin Hayes · Senior Product Manager, Data Analytics</title>
   <meta name="description" content="Resume of Benjamin Hayes, Senior Product Manager over Data Analytics at Homecare Homebase (HCHB).">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
+  <div class="layout">
+  <nav class="toc" aria-label="Page sections">
+    <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-panel">
+      <span class="toc-icon" aria-hidden="true">☰</span> Sections<span class="toc-current"></span>
+    </button>
+    <div class="toc-panel" id="toc-panel">
+      <a class="toc-name" href="#top">Benjamin Hayes</a>
+      <a class="toc-group" href="#work">Work</a>
+      <ul>
+        <li><a href="#summary">Summary</a></li>
+        <li><a href="#experience">Experience</a>
+          <ul><li><a href="#roles">Role history</a></li></ul></li>
+        <li><a href="#skills">Skills</a>
+          <ul>
+            <li><a href="#skills-data">Data &amp; analytics</a></li>
+            <li><a href="#skills-pm">Product management</a></li>
+            <li><a href="#skills-ai">AI tools</a></li>
+          </ul></li>
+        <li><a href="#education">Education</a></li>
+      </ul>
+      <a class="toc-group" href="#life">Personal</a>
+      <ul>
+        <li><a href="#personal">Outside of work</a>
+          <ul>
+            <li><a href="#growing-up">Growing up</a></li>
+            <li><a href="#little-elm">Little Elm</a></li>
+            <li><a href="#photos">Photos</a></li>
+          </ul></li>
+        <li><a href="#books">Favorite listens</a>
+          <ul>
+            <li><a href="#books-recent">Most recent</a></li>
+            <li><a href="#books-earlier">Harry Potter</a></li>
+          </ul></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="content">
   <main>
-    <header class="hero">
+    <header class="hero" id="top">
       <img class="avatar" src="images/profile.jpg" alt="Benjamin Hayes" width="600" height="600">
       <div>
         <h1>Benjamin Hayes</h1>
         <p class="lede">Senior Product Manager, Data Analytics</p>
       </div>
     </header>
+
+    <p class="group-label" id="work">Work</p>
 
     <section id="summary">
       <h2>Summary</h2>
@@ -53,7 +93,7 @@
             Insights, the next generation of HCHB analytics.
           </p>
           <!-- TODO: key accomplishments -->
-          <ol class="timeline">
+          <ol class="timeline" id="roles">
             <li><span class="role">Senior Product Manager, Data Analytics</span> <span class="muted">Starting 2027</span></li>
             <li><span class="role">Manager, Data Insights</span> <span class="muted">2024 – 2026</span></li>
             <li><span class="role">Senior Product Manager</span> <span class="muted">2019 – 2024</span></li>
@@ -70,7 +110,7 @@
       <h2>Skills</h2>
       <p class="muted skills-hint">Hover over or tap a skill for details.</p>
       <dl class="skills">
-        <dt>Data &amp; analytics</dt>
+        <dt id="skills-data">Data &amp; analytics</dt>
         <dd>
           <ul class="tags">
             <li><button type="button" class="tag">SQL<span class="tip" role="tooltip">Thousands of analytical queries: complex joins, GROUP BYs, WHERE filtering, temp tables, and CTEs. Focused on querying and analysis rather than database administration.</span></button></li>
@@ -78,7 +118,7 @@
             <li><button type="button" class="tag">Snowflake<span class="tip" role="tooltip">Newer and growing, since early 2026: Workspaces, building semantic views, and building agents for Snowflake CoWork.</span></button></li>
           </ul>
         </dd>
-        <dt>Product management</dt>
+        <dt id="skills-pm">Product management</dt>
         <dd>
           <ul class="tags">
             <li><button type="button" class="tag">Azure DevOps<span class="tip" role="tooltip">Backlog management.</span></button></li>
@@ -86,7 +126,7 @@
             <li><button type="button" class="tag">AI-built tools<span class="tip" role="tooltip">More and more, I use AI to build web-based tools that support backlog, roadmap, and other product processes.</span></button></li>
           </ul>
         </dd>
-        <dt>AI tools</dt>
+        <dt id="skills-ai">AI tools</dt>
         <dd>
           <ul class="tags">
             <li><button type="button" class="tag">Claude Code<span class="tip" role="tooltip">Started in November 2026, and within a few weeks it was built into nearly all of my workflow. It's now the tool I use most.</span></button></li>
@@ -111,21 +151,23 @@
       </ul>
     </section>
 
+    <p class="group-label" id="life">Personal</p>
+
     <section id="personal">
       <h2>Outside of work</h2>
-      <p>
+      <p id="growing-up">
         I was born in 1990 in Garland, Texas, the third of four kids, with two older
         sisters and one younger. When I was 10 we moved to Richardson, where I lived until
         I graduated from high school in 2008, and where my parents still live today. After
         four years at Abilene Christian University, I moved back to Dallas and quickly
         found a job at HCHB, where I still work today.
       </p>
-      <p>
+      <p id="little-elm">
         I lived in Dallas from 2012 until March 2026, when I moved to Little Elm, Texas.
         I live near Lewisville Lake now, and I love swimming and spending time at Little
         Elm Beach, hiking, and everything else nearby, from pickleball to basketball.
       </p>
-      <ul class="photos">
+      <ul class="photos" id="photos">
         <li><figure><img src="images/lake.jpg" alt="Benjamin relaxing on a boat on a lake" loading="lazy"><figcaption>Lake days: boating and swimming</figcaption></figure></li>
         <li><figure><img src="images/skiing.jpg" alt="Benjamin in a ski helmet and goggles with snowy mountains behind him" loading="lazy"><figcaption>Snow skiing</figcaption></figure></li>
         <li><figure><img src="images/hiking.jpg" alt="Benjamin at a scenic overlook on a hike" loading="lazy"><figcaption>Hiking</figcaption></figure></li>
@@ -137,7 +179,7 @@
       <h2>Favorite recent listens</h2>
       <p class="muted">All audiobooks, all on Audible, and yes, I think that counts as reading.</p>
 
-      <h3 class="books-label">Most recent</h3>
+      <h3 class="books-label" id="books-recent">Most recent</h3>
       <ul class="books">
         <li class="book">
           <a href="https://www.audible.com/pd/The-AGI-Chronicles-Audiobook/B0GBYLW6CT"><img src="https://m.media-amazon.com/images/I/419+C2UCEDL._SL300_.jpg" alt="Audiobook cover of The AGI Chronicles" width="300" height="300" loading="lazy" referrerpolicy="no-referrer"></a>
@@ -165,7 +207,7 @@
         </li>
       </ul>
 
-      <h3 class="books-label">Earlier this year</h3>
+      <h3 class="books-label" id="books-earlier">Earlier this year</h3>
       <div class="series">
         <p><span class="book-title">Harry Potter, books 1–7 (Full-Cast Editions)</span> <span class="muted">J.K. Rowling</span></p>
         <p>Harry Potter is a passion of mine. I've read the books more times than I can count. For years my favorite audiobooks were the Jim Dale versions, but the new full-cast editions are probably the ones I'll listen to from here on out. I went through the whole series as they were released, one book a month, and finished in May 2026. Now I'm really excited for the new HBO series, which premieres this Christmas.</p>
@@ -185,6 +227,8 @@
   <footer class="site-footer">
     <p>© <span id="year">2026</span> Benjamin Hayes</p>
   </footer>
+  </div>
+  </div>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
@@ -211,8 +255,49 @@
     });
     document.addEventListener("click", () => tags.forEach((t) => t.classList.remove("open")));
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") tags.forEach((t) => t.classList.remove("open"));
+      if (e.key === "Escape") { tags.forEach((t) => t.classList.remove("open")); closeToc(); }
     });
+
+    // Section navigation: open/close the menu on small screens, and highlight
+    // the section currently on screen.
+    const toc = document.querySelector(".toc");
+    const tocToggle = toc.querySelector(".toc-toggle");
+    const tocCurrent = toc.querySelector(".toc-current");
+    function closeToc() {
+      toc.classList.remove("open");
+      tocToggle.setAttribute("aria-expanded", "false");
+    }
+    tocToggle.addEventListener("click", () => {
+      tocToggle.setAttribute("aria-expanded", String(toc.classList.toggle("open")));
+    });
+    document.addEventListener("click", (e) => { if (!toc.contains(e.target)) closeToc(); });
+
+    const navLinks = [...toc.querySelectorAll(".toc-panel a:not(.toc-name)")];
+    navLinks.forEach((a) => a.addEventListener("click", closeToc));
+    const navTargets = navLinks.map((a) => document.getElementById(a.hash.slice(1)));
+
+    function highlightCurrent() {
+      // Just below where a jump link lands, so the item you clicked is the one lit up.
+      const line = parseFloat(getComputedStyle(navTargets[0]).scrollMarginTop) + 40;
+      let index = -1;
+      navTargets.forEach((t, i) => { if (t.getBoundingClientRect().top <= line) index = i; });
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom) index = navTargets.length - 1;
+
+      navLinks.forEach((a) => a.classList.remove("active", "active-parent"));
+      if (index < 0) { tocCurrent.textContent = ""; return; }
+      const link = navLinks[index];
+      link.classList.add("active");
+      const parentLink = link.closest("ul ul")?.closest("li")?.querySelector(":scope > a");
+      if (parentLink) parentLink.classList.add("active-parent");
+      tocCurrent.textContent = link.textContent;
+    }
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(() => { highlightCurrent(); ticking = false; }); }
+    }, { passive: true });
+    window.addEventListener("resize", highlightCurrent);
+    highlightCurrent();
   </script>
 </body>
 </html>

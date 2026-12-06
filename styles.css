@@ -149,3 +149,68 @@ html, body { overflow-x: clip; }
 .series-covers img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.18); transition: transform 0.15s; }
 .series-covers a:hover img, .series-covers a:focus-visible img { transform: translateY(-3px); }
 @media (max-width: 30rem) { .series-covers { grid-template-columns: repeat(4, 1fr); } }
+
+/* Section labels in the page itself: "Work" and "Personal". */
+.group-label {
+  margin: 0; padding: 2.5rem 0 0;
+  font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--accent);
+}
+.group-label + section { padding-top: 0.75rem; }
+
+/* Jump links land a little below the top edge, not flush against it. */
+[id] { scroll-margin-top: 1.5rem; }
+
+/* Sidebar navigation. */
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc a { display: block; color: var(--muted); text-decoration: none; border-left: 2px solid transparent; }
+.toc a:hover { color: var(--text); }
+.toc-panel > ul > li > a { padding: 0.2rem 0 0.2rem 0.75rem; font-size: 0.95rem; }
+.toc ul ul a { padding: 0.12rem 0 0.12rem 1.6rem; font-size: 0.85rem; }
+.toc a.active { color: var(--accent); border-left-color: var(--accent); font-weight: 500; }
+.toc a.active-parent { color: var(--text); }
+.toc-name { font-weight: 700; color: var(--text) !important; border-left: 0 !important; margin-bottom: 1.25rem; }
+.toc-group {
+  margin: 1.25rem 0 0.35rem; padding-left: 0.75rem;
+  font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;
+}
+.toc-name + .toc-group { margin-top: 0; }
+.toc-toggle { display: none; }
+
+/* Wide screens: sidebar on the left that stays put while the page scrolls. */
+@media (min-width: 64rem) {
+  .layout {
+    display: grid; grid-template-columns: 12rem minmax(0, var(--max));
+    gap: 3.5rem; justify-content: center; padding: 0 1.5rem;
+  }
+  .layout main, .layout .site-footer { max-width: none; padding-left: 0; padding-right: 0; }
+  .toc {
+    position: sticky; top: 0; align-self: start;
+    max-height: 100vh; overflow-y: auto; padding: 4.5rem 0 2rem;
+  }
+}
+
+/* Phones and tablets: a slim bar pinned to the top that opens the same list. */
+@media (max-width: 63.99rem) {
+  [id] { scroll-margin-top: 4rem; }
+  .toc {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .toc-toggle {
+    display: flex; align-items: center; gap: 0.5rem; width: 100%;
+    max-width: var(--max); margin: 0 auto; padding: 0.7rem 1.25rem;
+    font: inherit; font-size: 0.95rem; font-weight: 600; color: var(--text);
+    background: none; border: 0; cursor: pointer; text-align: left;
+  }
+  .toc-icon { font-size: 1.1rem; line-height: 1; }
+  .toc-current { color: var(--muted); font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .toc-current:not(:empty)::before { content: "· "; }
+  .toc-panel {
+    display: none; max-width: var(--max); margin: 0 auto;
+    max-height: calc(100vh - 3.5rem); overflow-y: auto; padding: 0.25rem 1.25rem 1.25rem;
+  }
+  .toc.open .toc-panel { display: block; }
+  .toc .toc-name { display: none; }
+  .toc a { padding-top: 0.35rem !important; padding-bottom: 0.35rem !important; }
+}
