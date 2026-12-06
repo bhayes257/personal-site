@@ -141,37 +141,25 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 .pop:not(.pinned) .pop-link { display: none; }
 #summary p { margin: 0; } #summary p + p { margin-top: 0.9rem; }
 
-/* Listening log: a sideways-scrolling timeline, one column per month. */
+/* Listening log: a grid of square covers, newest first. A series or collection is
+   one collage tile (2x2, or 3x3 for nine or more) with a count badge. */
 #books > .muted { margin: -0.5rem 0 1rem; }
-.listen-wrap { position: relative; }
-.listen-timeline { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding: 0 0 0.75rem; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
-.listen-timeline:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
-.tl { list-style: none; margin: 0; padding: 0 0.25rem; display: flex; align-items: flex-start; width: max-content; }
-.tl-month { position: relative; padding: 3.1rem 0.9rem 0 0; scroll-snap-align: start; min-width: 4.5rem; }
-.tl-month.empty { min-width: 2.6rem; }
-.tl-month::before { content: ""; position: absolute; left: 0; right: 0; top: 2.45rem; border-top: 2px solid var(--line); }
-.tl-month:not(.empty)::after { content: ""; position: absolute; left: 0; top: calc(2.45rem - 4px); width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
-.tl-label { position: absolute; top: 0; left: 0; white-space: nowrap; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-.tl-month.empty .tl-label { opacity: 0.55; }
-.tl-label::before { content: "\00a0"; display: block; }
-.tl-label:has(.tl-year)::before { content: none; }
-.tl-year { display: block; font-weight: 700; color: var(--text); }
-.year-start:not(:first-child) { border-left: 2px dashed var(--line); padding-left: 0.7rem; }
-.year-start:not(:first-child) .tl-label, .year-start:not(:first-child)::after { left: 0.7rem; }
-.tl-now::after { background: var(--text); }
-.tl-books { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, auto); gap: 0.55rem; }
-.cover { display: block; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 4px; }
-.cover img { display: block; width: 5.25rem; height: 5.25rem; object-fit: cover; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.18); transition: transform 0.15s, box-shadow 0.15s; }
-@media (max-width: 40rem) { .cover img { width: 4.5rem; height: 4.5rem; } }
-.tl-nav {
-  position: absolute; top: 45%; z-index: 2; width: 2.1rem; height: 2.1rem; border-radius: 50%;
-  border: 1px solid var(--line); background: var(--card); color: var(--text);
-  font-size: 1.3rem; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-}
-.tl-prev { left: -0.9rem; } .tl-next { right: -0.9rem; }
-.tl-nav:hover { color: var(--accent); border-color: var(--accent); }
-.tl-nav[disabled] { opacity: 0; pointer-events: none; }
-@media (hover: none) { .tl-nav { display: none; } }
+.books-label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 1.5rem 0 0.75rem; }
+.shelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: 0.9rem; }
+@media (max-width: 40rem) { .shelf { grid-template-columns: repeat(3, 1fr); gap: 0.6rem; } }
+.cover { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; }
+.cover img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.18); transition: transform 0.15s, box-shadow 0.15s; }
+.collage { display: grid; gap: 2px; aspect-ratio: 1; overflow: hidden; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.18); transition: transform 0.15s, box-shadow 0.15s; }
+.collage.c2 { grid-template-columns: repeat(2, 1fr); }
+.collage.c3 { grid-template-columns: repeat(3, 1fr); }
+.collage img { border-radius: 0; box-shadow: none; transition: none; }
+.pop-trigger.collage:hover img, .pop-trigger.collage:focus-visible img, .pop-trigger.collage.open img { transform: none; box-shadow: none; }
+.collage:hover, .collage:focus-visible, .collage.open { transform: translateY(-3px); box-shadow: 0 0 0 2px var(--accent), 0 6px 16px rgba(0,0,0,0.25); }
+.count { position: absolute; right: 0.35rem; bottom: 0.35rem; padding: 0.1rem 0.45rem; border-radius: 999px; background: rgba(0,0,0,0.72); color: #fff; font-size: 0.72rem; font-weight: 600; }
+.pop-list { margin: 0.55rem 0 0; padding-left: 1.2rem; }
+.pop-list li + li { margin-top: 0.3rem; }
+.pop-list a { color: inherit; text-decoration: none; font-weight: 600; }
+.pop.pinned .pop-list a { text-decoration: underline; }
 
 /* On phones, open details below the whole row of bubbles at full row width,
    so a bubble near the right edge never pushes its pop-up off screen. */
